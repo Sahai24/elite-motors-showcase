@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Motors</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fa-solid fa-car-side"></i> Elite Motors
+    </a>
+
+    <button id="darkModeToggle" class="btn btn-outline-light ms-auto me-3">
+      🌙 Dark Mode
+    </button>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cars">Cars</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= AUTO SLIDER ================= -->
+<div id="carouselExample" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/slider1.jpg" class="d-block w-100 slider-img">
+    </div>
+    <div class="carousel-item">
+      <img src="images/slider2.jpeg" class="d-block w-100 slider-img">
+    </div>
+    <div class="carousel-item">
+      <img src="images/slider3.jpg" class="d-block w-100 slider-img">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ================= CARS SECTION ================= -->
+<section id="cars" class="py-5">
+<div class="container">
+<h2 class="text-center mb-4">Our Premium Collection</h2>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <input type="text" id="searchInput" class="form-control" placeholder="Search cars...">
+  </div>
+  <div class="col-md-4">
+    <select id="categoryFilter" class="form-select">
+      <option value="all">All Categories</option>
+      <option value="Hypercar">Hypercar</option>
+      <option value="Sports">Sports</option>
+      <option value="Sedan">Sedan</option>
+      <option value="SUV">SUV</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select id="sortPrice" class="form-select">
+      <option value="default">Sort by Price</option>
+      <option value="low">Low → High</option>
+      <option value="high">High → Low</option>
+    </select>
+  </div>
+</div>
+
+<!-- TOP ACTION BUTTONS -->
+<div class="d-flex justify-content-between mb-3">
+  <button class="btn btn-outline-danger" id="viewWishlist" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+    ❤️ Wishlist (<span id="wishlistCount">0</span>)
+  </button>
+
+  <button class="btn btn-outline-primary" id="compareBtn" data-bs-toggle="modal" data-bs-target="#compareModal">
+    ⚖ Compare Cars
+  </button>
+</div>
+
+<div class="row g-4" id="carContainer"></div>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-5 contact-section">
+<div class="container">
+<h2 class="text-center mb-4">Get In Touch</h2>
+<form class="col-md-6 mx-auto">
+  <input class="form-control mb-3" placeholder="Full Name">
+  <input class="form-control mb-3" placeholder="Email">
+  <textarea class="form-control mb-3" rows="4" placeholder="Message"></textarea>
+  <button class="btn btn-dark w-100">Send Message</button>
+</form>
+</div>
+</section>
+
+<!-- ================= MODALS ================= -->
+
+<!-- WISHLIST MODAL -->
+<div class="modal fade" id="wishlistModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">❤️ My Wishlist</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="wishlistItems">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="modal fade" id="compareModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">⚖ Compare Cars</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="compareContent">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-3">
+© 2026 Elite Motors | Premium Car Dealership
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

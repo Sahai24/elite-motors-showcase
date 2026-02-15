@@ -1,0 +1,252 @@
+/* ================= GENERAL ================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.slider-img {
+  height: 650px;
+  object-fit: cover;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  letter-spacing: 1px;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  color: gold !important;
+}
+
+/* ================= CARD ================= */
+.card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: none;
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Hover Zoom + Lift */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 45px rgba(212,175,55,0.35);
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* ================= HOVER OVERLAY ================= */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+.card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* ================= GOLD PRICE ================= */
+.text-warning {
+  color: gold !important;
+}
+
+/* ================= SHIMMER LOADER ================= */
+.shimmer {
+  height: 350px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #dddddd 50%,
+    #eeeeee 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0 }
+  100% { background-position: -100% 0 }
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact-section {
+  background: #f4f4f4;
+  padding: 70px 0;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons a {
+  font-size: 24px;
+  margin-right: 18px;
+  color: gold;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #d4af37;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background: #000 !important;
+}
+
+/* Cards */
+body.dark-mode .card {
+  background: #141414;
+  color: #ffffff;
+}
+
+body.dark-mode .card:hover {
+  box-shadow: 0 25px 45px rgba(212,175,55,0.4);
+}
+
+/* Fix Bootstrap muted text */
+body.dark-mode .text-muted {
+  color: #cccccc !important;
+}
+
+/* Contact */
+body.dark-mode .contact-section {
+  background: #121212;
+}
+
+body.dark-mode .contact-section h1,
+body.dark-mode .contact-section h2,
+body.dark-mode .contact-section h3,
+body.dark-mode .contact-section p,
+body.dark-mode .contact-section label,
+body.dark-mode .contact-section span {
+  color: #ffffff;
+}
+
+body.dark-mode .contact-section a {
+  color: gold;
+}
+
+body.dark-mode .contact-section a:hover {
+  color: #d4af37;
+}
+
+/* Forms */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #1e1e1e;
+  color: white;
+  border: 1px solid #333;
+}
+
+body.dark-mode ::placeholder {
+  color: #bbbbbb;
+}
+
+/* ================= MODALS ================= */
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Modal zoom animation */
+.modal.fade .modal-dialog {
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1);
+}
+
+body.dark-mode .modal-content {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* ================= WISHLIST ITEMS ================= */
+.wishlist-item {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(212,175,55,0.08);
+  animation: fadeSlide 0.35s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= TABLE (COMPARE) ================= */
+body.dark-mode .table {
+  color: white;
+}
+
+body.dark-mode .table-bordered {
+  border-color: #444;
+}
+
+body.dark-mode .table-bordered td,
+body.dark-mode .table-bordered th {
+  border-color: #444;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+}
+
+/* Gold button */
+.btn-dark {
+  background: gold;
+  color: black;
+  border: none;
+}
+
+.btn-dark:hover {
+  background: #d4af37;
+}
+
+/* ================= COMPARE BUTTON POLISH ================= */
+.compare-select.btn-primary {
+  box-shadow: 0 0 12px rgba(13,110,253,0.6);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #000;
+  color: gold;
+}
