@@ -259,3 +259,42 @@ compareModal.addEventListener("hidden.bs.modal", () => {
   compareList = [];
   displayCars();
 });
+
+// ================= CONTACT FORM VALIDATION =================
+document.addEventListener("DOMContentLoaded", function () {
+
+  const contactForm = document.querySelector("#contact form");
+
+  if (!contactForm) return;
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const inputs = contactForm.querySelectorAll("input");
+    const name = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const message = contactForm.querySelector("textarea").value.trim();
+
+    const nameRegex = /^[A-Za-z ]{3,}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameRegex.test(name)) {
+      alert("Please enter a valid Full Name (only letters, min 3 characters).");
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid Email address.");
+      return;
+    }
+
+    if (message.length < 10) {
+      alert("Message must be at least 10 characters long.");
+      return;
+    }
+
+    alert("✅ Thank you " + name + "! Your message has been sent successfully.");
+    contactForm.reset();
+  });
+
+});
